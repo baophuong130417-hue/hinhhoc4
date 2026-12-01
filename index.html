@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hình học lớp 4 - Kết nối tri thức</title>
+<style>
+  :root {
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --secondary: #0f766e;
+    --secondary-hover: #115e59;
+    --bg: #f0f9ff;
+    --card-bg: #ffffff;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --error: #b91c1c;
+    --error-bg: #fee2e2;
+    --warning: #b45309;
+    --warning-bg: #fef3c7;
+    --radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #ffffff;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+
+  header p {
+    font-size: 0.98rem;
+    opacity: 0.92;
+  }
+
+  .container {
+    max-width: 1080px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.25rem 1rem 2rem;
+    flex: 1;
+  }
+
+  /* Navigation Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.75rem;
+  }
+
+  .tab-btn {
+    background: #e2e8f0;
+    color: var(--text);
+    border: 2px solid transparent;
+    padding: 0.6rem 1.15rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover {
+    background: #cbd5e1;
+  }
+
+  .tab-btn:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+  }
+
+  .tab-btn[aria-selected="true"] {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .panel {
+    display: none;
+  }
+
+  .panel.active {
+    display: block;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.1s;
+    text-decoration: none;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+
+  .btn-secondary {
+    background: var(--secondary);
+    color: #fff;
+  }
+  .btn-secondary:hover { background: var(--secondary-hover); }
+
+  .btn-outline {
+    background: #ffffff;
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-outline:hover { background: #f1f5f9; }
+
+  .btn-danger {
+    background: #dc2626;
+    color: #fff;
+  }
+  .btn-danger:hover { background: #b91c1c; }
+
+  .btn-sm {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.85rem;
+  }
+
+  /* Forms & Inputs */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .form-group label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+    width: 100%;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--primary);
+    border-color: var(--primary);
+  }
+
+  /* Alerts & Status */
+  .alert {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    display: none;
+  }
+
+  .alert.show {
+    display: block;
+  }
+
+  .alert-error {
+    background: var(--error-bg);
+    color: var(--error);
+    border: 1px solid #fca5a5;
+  }
+
+  .alert-success {
+    background: var(--success-bg);
+    color: var(--success);
+    border: 1px solid #86efac;
+  }
+
+  .alert-warning {
+    background: var(--warning-bg);
+    color: var(--warning);
+    border: 1px solid #fcd34d;
+  }
+
+  /* Quiz Section */
+  .quiz-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: flex-end;
+    margin-bottom: 1rem;
+  }
+
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #eff6ff;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    color: #1e40af;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .question-box {
+    border: 1px solid #dbeafe;
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .question-meta {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.6rem;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1e40af;
+  }
+
+  .badge-level {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .question-text {
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #0f172a;
+  }
+
+  .svg-stage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    border: 1px dashed #94a3b8;
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    min-height: 150px;
+  }
+
+  .options-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .option-btn {
+    text-align: left;
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    font-size: 0.98rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--text);
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+
+  .option-btn:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+  }
+
+  .option-btn.selected {
+    border-color: var(--primary);
+    background: #dbeafe;
+    font-weight: 700;
+  }
+
+  .option-btn.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #14532d;
+    font-weight: 700;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--error);
+    background: var(--error-bg);
+    color: #7f1d1d;
+  }
+
+  .option-prefix {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .explanation-box {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    background: #f0fdf4;
+    border-left: 4px solid var(--success);
+    display: none;
+  }
+
+  .explanation-box.show {
+    display: block;
+  }
+
+  /* Table for Catalog / Question Bank */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .search-box {
+    display: flex;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 250px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    background: #fff;
+  }
+
+  th, td {
+    padding: 0.7rem 0.85rem;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  tr:hover td {
+    background: #f8fafc;
+  }
+
+  /* Geometry Calculator */
+  .calc-result {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+  }
+
+  .calc-result p {
+    margin-bottom: 0.4rem;
+    font-size: 1rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1.25rem 1rem;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: auto;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.35rem; }
+    .tab-btn { flex: 1 1 auto; text-align: center; padding: 0.55rem 0.7rem; font-size: 0.88rem; }
+    .quiz-controls { flex-direction: column; align-items: stretch; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Hình học lớp 4 — Kết nối tri thức với cuộc sống</h1>
+  <p>Luyện tập trắc nghiệm trực quan, tính toán hình học và quản lý kho bài tập theo chương trình Toán 4</p>
+</header>
+
+<main class="container">
+  <div id="storageWarning" class="alert alert-warning" role="status"></div>
+
+  <nav class="tabs" role="tablist" aria-label="Chức năng chính">
+    <button type="button" class="tab-btn" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="true">1. Luyện tập trắc nghiệm</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-bank" aria-controls="panel-bank" aria-selected="false">2. Kho chuyên đề &amp; Bài tập</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-calc" aria-controls="panel-calc" aria-selected="false">3. Thực hành đo &amp; Tính hình</button>
+  </nav>
+
+  <!-- PANEL 1: QUIZ -->
+  <section id="panel-quiz" class="panel active" role="tabpanel" aria-labelledby="tab-quiz">
+    <div class="card">
+      <div class="card-title">
+        <span>Cấu hình bài luyện tập trắc nghiệm</span>
+        <button type="button" id="btnResetQuizAll" class="btn btn-outline btn-sm">Làm lại từ đầu</button>
+      </div>
+
+      <div class="quiz-controls">
+        <div class="form-group" style="flex:1; min-width:190px;">
+          <label for="quizTopicFilter">Chủ đề (Sách Kết nối tri thức)</label>
+          <select id="quizTopicFilter">
+            <option value="ALL">Tất cả chủ đề Hình học lớp 4</option>
+            <option value="Góc và đơn vị đo góc">Chủ đề 2: Góc và đơn vị đo góc (Độ)</option>
+            <option value="Hai đường thẳng vuông góc, song song">Chủ đề 6: Đường thẳng vuông góc, song song</option>
+            <option value="Hình bình hành, hình thoi">Chủ đề 6: Hình bình hành và hình thoi</option>
+            <option value="Đơn vị đo diện tích">Chủ đề 3 &amp; 6: Đề-xi-mét vuông, Mét vuông, Mi-li-mét vuông</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="flex:1; min-width:160px;">
+          <label for="quizLevelFilter">Mức độ</label>
+          <select id="quizLevelFilter">
+            <option value="ALL">Tất cả mức độ</option>
+            <option value="Cơ bản">Cơ bản (Nhận biết)</option>
+            <option value="Vận dụng">Vận dụng (Thông hiểu)</option>
+            <option value="Nâng cao">Nâng cao (Tư duy)</option>
+          </select>
+        </div>
+
+        <div>
+          <button type="button" id="btnStartQuiz" class="btn btn-primary">Tạo đề ngẫu nhiên mới</button>
+        </div>
+      </div>
+
+      <div id="quizAlert" class="alert" role="alert"></div>
+
+      <div id="quizArea">
+        <div class="quiz-progress">
+          <span id="quizCounter">Câu 1 / 5</span>
+          <span id="quizScore">Điểm số: 0</span>
+        </div>
+
+        <div class="question-box">
+          <div class="question-meta">
+            <span id="qTopicBadge" class="badge">Chủ đề</span>
+            <span id="qLevelBadge" class="badge badge-level">Mức độ</span>
+            <span id="qCodeBadge" class="badge" style="background:#e2e8f0; color:#334155;">Mã bài</span>
+          </div>
+          <div id="qText" class="question-text">Đang tải câu hỏi...</div>
+          <div id="qSvgStage" class="svg-stage" aria-label="Hình minh họa bài toán"></div>
+          <div id="qOptions" class="options-list" role="radiogroup" aria-label="Các lựa chọn trả lời"></div>
+          <div id="qExplanation" class="explanation-box"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+          <button type="button" id="btnPrevQ" class="btn btn-outline">← Câu trước</button>
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" id="btnCheckAnswer" class="btn btn-secondary">Kiểm tra đáp án</button>
+            <button type="button" id="btnNextQ" class="btn btn-primary">Câu tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 2: CATALOG / QUESTION BANK -->
+  <section id="panel-bank" class="panel" role="tabpanel" aria-labelledby="tab-bank">
+    <div class="card">
+      <div class="card-title">
+        <span>Danh mục bài tập &amp; Chuyên đề Hình học lớp 4</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" id="btnLoadSampleData" class="btn btn-secondary btn-sm">Dữ liệu mẫu</button>
+          <button type="button" id="btnResetBank" class="btn btn-outline btn-sm">Làm lại</button>
+          <button type="button" id="btnClearStorage" class="btn btn-danger btn-sm">Xóa dữ liệu app</button>
+        </div>
+      </div>
+
+      <div id="bankAlert" class="alert" role="alert"></div>
+
+      <!-- Search Bar -->
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="searchInput" style="position:absolute; width:1px; height:1px; overflow:hidden;">Tìm kiếm bài tập theo tên</label>
+          <input type="text" id="searchInput" placeholder="Nhập tên bài tập để tìm kiếm (VD: Góc nhọn, Hình bình hành)...">
+          <button type="button" id="btnSearch" class="btn btn-primary">Tìm kiếm</button>
+          <button type="button" id="btnClearSearch" class="btn btn-outline">Hiện tất cả</button>
+        </div>
+        <div style="font-weight:700; color:#1e3a8a;" id="recordCountLabel">Tổng số: 5 mục</div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap" style="margin-bottom:1.25rem;">
+        <table aria-label="Bảng danh sách bài tập hình học lớp 4">
+          <thead>
+            <tr>
+              <th style="width:60px;">STT</th>
+              <th>Tên bài tập / Chuyên đề</th>
+              <th>Chủ đề SGK</th>
+              <th>Mức độ</th>
+              <th>Đáp án đúng</th>
+              <th style="width:110px;">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="bankTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Add New Item Form -->
+      <div style="border-top:2px solid #e2e8f0; padding-top:1rem;">
+        <h3 style="font-size:1.05rem; color:#1e3a8a; margin-bottom:0.75rem;">Thêm câu hỏi trắc nghiệm mới vào kho</h3>
+        <form id="addQuestionForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="newTitle">Tên bài tập (bắt buộc) *</label>
+              <input type="text" id="newTitle" placeholder="VD: Nhận biết góc tù trên đồng hồ" required>
+            </div>
+            <div class="form-group">
+              <label for="newTopic">Chủ đề SGK *</label>
+              <select id="newTopic">
+                <option value="Góc và đơn vị đo góc">Góc và đơn vị đo góc</option>
+                <option value="Hai đường thẳng vuông góc, song song">Hai đường thẳng vuông góc, song song</option>
+                <option value="Hình bình hành, hình thoi">Hình bình hành, hình thoi</option>
+                <option value="Đơn vị đo diện tích">Đơn vị đo diện tích</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newLevel">Mức độ *</label>
+              <select id="newLevel">
+                <option value="Cơ bản">Cơ bản</option>
+                <option value="Vận dụng">Vận dụng</option>
+                <option value="Nâng cao">Nâng cao</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0.85rem;">
+            <label for="newQuestionText">Nội dung câu hỏi (bắt buộc) *</label>
+            <input type="text" id="newQuestionText" placeholder="VD: Lúc 4 giờ đúng, kim giờ và kim phút tạo thành góc gì?" required>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="optA">Đáp án A *</label>
+              <input type="text" id="optA" placeholder="VD: Góc nhọn" required>
+            </div>
+            <div class="form-group">
+              <label for="optB">Đáp án B *</label>
+              <input type="text" id="optB" placeholder="VD: Góc vuông" required>
+            </div>
+            <div class="form-group">
+              <label for="optC">Đáp án C *</label>
+              <input type="text" id="optC" placeholder="VD: Góc tù" required>
+            </div>
+            <div class="form-group">
+              <label for="optD">Đáp án D *</label>
+              <input type="text" id="optD" placeholder="VD: Góc bẹt" required>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="newCorrectIdx">Đáp án đúng *</label>
+              <select id="newCorrectIdx">
+                <option value="0">Đáp án A</option>
+                <option value="1">Đáp án B</option>
+                <option value="2" selected>Đáp án C</option>
+                <option value="3">Đáp án D</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newShapeType">Hình minh họa trực quan</label>
+              <select id="newShapeType">
+                <option value="angle_obtuse">Góc tù (120°)</option>
+                <option value="angle_acute">Góc nhọn (45°)</option>
+                <option value="angle_right">Góc vuông (90°)</option>
+                <option value="parallelogram">Hình bình hành</option>
+                <option value="rhombus">Hình thoi</option>
+                <option value="parallel_lines">Hai đường thẳng song song</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newExplanation">Giải thích chi tiết</label>
+              <input type="text" id="newExplanation" placeholder="VD: Góc 120° lớn hơn góc vuông 90° nên là góc tù.">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Thêm bài tập</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 3: GEOMETRY CALCULATOR & VISUALIZER -->
+  <section id="panel-calc" class="panel" role="tabpanel" aria-labelledby="tab-calc">
+    <div class="card">
+      <div class="card-title">
+        <span>Công cụ kiểm tra &amp; Tính toán hình học lớp 4</span>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" id="btnCalcSample" class="btn btn-secondary btn-sm">Dữ liệu mẫu</button>
+          <button type="button" id="btnCalcReset" class="btn btn-outline btn-sm">Làm lại</button>
+        </div>
+      </div>
+
+      <div id="calcAlert" class="alert" role="alert"></div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="calcShape">Chọn đối tượng hình học</label>
+          <select id="calcShape">
+            <option value="angle">Phân loại góc theo số đo độ (°)</option>
+            <option value="parallelogram">Tính chu vi Hình bình hành</option>
+            <option value="rhombus">Tính chu vi Hình thoi</option>
+            <option value="area_unit">Đổi đơn vị đo diện tích (m², dm², cm², mm²)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="calcInput1Group">
+          <label for="calcVal1" id="calcLabel1">Số đo góc (từ 1° đến 180°)</label>
+          <input type="number" id="calcVal1" placeholder="Nhập số dương..." step="any">
+        </div>
+
+        <div class="form-group" id="calcInput2Group" style="display:none;">
+          <label for="calcVal2" id="calcLabel2">Cạnh kề b (cm)</label>
+          <input type="number" id="calcVal2" placeholder="Nhập số dương..." step="any">
+        </div>
+
+        <div class="form-group" id="calcUnitGroup" style="display:none;">
+          <label for="calcUnitType">Phép đổi đơn vị diện tích</label>
+          <select id="calcUnitType">
+            <option value="m2_to_dm2">m² sang dm² (× 100)</option>
+            <option value="dm2_to_cm2">dm² sang cm² (× 100)</option>
+            <option value="cm2_to_mm2">cm² sang mm² (× 100)</option>
+            <option value="m2_to_cm2">m² sang cm² (× 10 000)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" id="btnRunCalc" class="btn btn-primary">Tính toán &amp; Minh họa</button>
+
+      <div id="calcResultBox" class="calc-result" style="display:none;">
+        <div id="calcSvgStage" class="svg-stage" style="margin-bottom:0.75rem;"></div>
+        <div id="calcTextOutput"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Ứng dụng minh họa phục vụ học tập
+</footer>
+
+<script>
+(function() {
+  "use strict";
+
+  // Namespace-scoped localStorage key based on app name and location pathname
+  var APP_PREFIX = "hinh_hoc_lop4_kntt";
+  var PATH_KEY = (window.location && window.location.pathname) ? window.location.pathname.replace(/[^a-zA-Z0-9_-]/g, "_") : "root";
+  var STORAGE_KEY = APP_PREFIX + "::" + PATH_KEY + "::questions_v1";
+
+  // Default 5 items aligned with Toán 4 - Kết nối tri thức
+  var DEFAULT_QUESTIONS = [
+    {
+      id: "HH4-01",
+      title: "Nhận biết góc nhọn, góc tù, góc bẹt",
+      topic: "Góc và đơn vị đo góc",
+      level: "Cơ bản",
+      question: "Quan sát hình vẽ góc đỉnh O, cạnh OA và OB có số đo 60°. Đây là loại góc nào?",
+      options: ["Góc vuông", "Góc nhọn", "Góc tù", "Góc bẹt"],
+      correctIndex: 1,
+      shapeType: "angle_acute",
+      explanation: "Góc có số đo 60° bé hơn góc vuông (90°) nên được gọi là góc nhọn."
+    },
+    {
+      id: "HH4-02",
+      title: "Đặc điểm hai đường thẳng song song",
+      topic: "Hai đường thẳng vuông góc, song song",
+      level: "Cơ bản",
+      question: "Hai đường thẳng song song với nhau có đặc điểm gì?",
+      options: [
+        "Cắt nhau tại một điểm và tạo thành góc vuông",
+        "Không bao giờ cắt nhau dù kéo dài về hai phía",
+        "Cắt nhau tạo thành góc nhọn 45°",
+        "Trùng khít lên nhau tại mọi điểm"
+      ],
+      correctIndex: 1,
+      shapeType: "parallel_lines",
+      explanation: "Theo SGK Toán 4 Kết nối tri thức, hai đường thẳng song song với nhau không bao giờ cắt nhau."
+    },
+    {
+      id: "HH4-03",
+      title: "Tính chất cạnh của hình bình hành",
+      topic: "Hình bình hành, hình thoi",
+      level: "Vận dụng",
+      question: "Hình bình hành ABCD có độ dài cạnh AB = 8 cm và cạnh BC = 5 cm. Chu vi của hình bình hành ABCD là bao nhiêu?",
+      options: ["13 cm", "40 cm", "26 cm", "21 cm"],
+      correctIndex: 2,
+      shapeType: "parallelogram",
+      explanation: "Hình bình hành có hai cặp cạnh đối diện song song và bằng nhau. Chu vi là: (8 + 5) × 2 = 26 (cm)."
+    },
+    {
+      id: "HH4-04",
+      title: "Nhận biết tính chất hình thoi",
+      topic: "Hình bình hành, hình thoi",
+      level: "Vận dụng",
+      question: "Phát biểu nào sau đây đúng về hình thoi MNPQ?",
+      options: [
+        "Hình thoi có bốn góc vuông và bốn cạnh bằng nhau",
+        "Hình thoi chỉ có một cặp cạnh đối diện song song",
+        "Hình thoi có hai cặp cạnh đối diện song song và bốn cạnh bằng nhau",
+        "Hình thoi có hai đường chéo luôn bằng nhau"
+      ],
+      correctIndex: 2,
+      shapeType: "rhombus",
+      explanation: "Hình thoi có hai cặp cạnh đối diện song song và bốn cạnh có độ dài bằng nhau."
+    },
+    {
+      id: "HH4-05",
+      title: "Đổi đơn vị đo diện tích nâng cao",
+      topic: "Đơn vị đo diện tích",
+      level: "Nâng cao",
+      question: "Một tấm bìa hình vuông có cạnh 3 dm. Diện tích của tấm bìa đó tính theo đơn vị xăng-ti-mét vuông (cm²) là bao nhiêu?",
+      options: ["9 cm²", "90 cm²", "900 cm²", "1200 cm²"],
+      correctIndex: 2,
+      shapeType: "square_area",
+      explanation: "Diện tích tấm bìa là 3 × 3 = 9 (dm²). Đổi: 9 dm² = 900 cm² (vì 1 dm² = 100 cm²)."
+    }
+  ];
+
+  // Additional sample bank for dynamic quiz expansion or restore
+  var EXTRA_SAMPLE_QUESTIONS = [
+    {
+      id: "HH4-06",
+      title: "Đo góc trên mặt đồng hồ",
+      topic: "Góc và đơn vị đo góc",
+      level: "Nâng cao",
+      question: "Vào lúc 3 giờ đúng, kim giờ và kim phút của đồng hồ tạo thành một góc bao nhiêu độ?",
+      options: ["60°", "90°", "120°", "180°"],
+      correctIndex: 1,
+      shapeType: "angle_right",
+      explanation: "Lúc 3 giờ đúng, kim phút chỉ số 12 và kim giờ chỉ số 3, tạo thành góc vuông bằng 90°."
+    },
+    {
+      id: "HH4-07",
+      title: "Chu vi hình thoi trang trí",
+      topic: "Hình bình hành, hình thoi",
+      level: "Cơ bản",
+      question: "Một khung trang trí hình thoi có độ dài mỗi cạnh là 15 cm. Chu vi của khung trang trí đó là:",
+      options: ["30 cm", "45 cm", "60 cm", "225 cm"],
+      correctIndex: 2,
+      shapeType: "rhombus",
+      explanation: "Hình thoi có 4 cạnh bằng nhau nên chu vi là: 15 × 4 = 60 (cm)."
+    }
+  ];
+
+  var storageAvailable = true;
+  var questionBank = [];
+  var activeQuizList = [];
+  var currentQIndex = 0;
+  var userAnswers = {}; // index -> selected option index
+  var checkedState = {}; // index -> boolean
+  var score = 0;
+
+  // Safe Storage Helpers
+  function checkStorage() {
+    try {
+      var testKey = APP_PREFIX + "__test";
+      window.localStorage.setItem(testKey, "1");
+      window.localStorage.removeItem(testKey);
+      storageAvailable = true;
+    } catch (e) {
+      storageAvailable = false;
+      var warnEl = document.getElementById("storageWarning");
+      warnEl.textContent = "Lưu ý: Trình duyệt đang chặn bộ nhớ cục bộ (localStorage). Dữ liệu thay đổi chỉ được lưu tạm trong phiên làm việc hiện tại.";
+      warnEl.classList.add("show");
+    }
+  }
+
+  function saveBankToStorage() {
+    if (!storageAvailable) return;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(questionBank));
+    } catch (e) {
+      // Fallback silently to in-memory
+    }
+  }
+
+  function loadBankFromStorage() {
+    if (!storageAvailable) {
+      questionBank = cloneList(DEFAULT_QUESTIONS);
+      return;
+    }
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          questionBank = parsed;
+          return;
+        }
+      }
+    } catch (e) {
+      // Ignore corrupt data and use defaults
+    }
+    questionBank = cloneList(DEFAULT_QUESTIONS);
+    saveBankToStorage();
+  }
+
+  function cloneList(list) {
+    return JSON.parse(JSON.stringify(list));
+  }
+
+  // Safe DOM SVG Generator (No innerHTML with user strings)
+  function createSvgElement(tag, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) {
+      if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+        el.setAttribute(k, attrs[k]);
+      }
+    }
+    return el;
+  }
+
+  function renderGeometrySvg(container, shapeType, customLabel) {
+    while (container.firstChild) {
+      container.removeChild(container.firstChild);
+    }
+    var svg = createSvgElement("svg", {
+      width: "260",
+      height: "145",
+      viewBox: "0 0 260 145",
+      role: "img",
+      "aria-label": "Hình minh họa hình học"
+    });
+
+    if (shapeType === "angle_acute") {
+      svg.appendChild(createSvgElement("line", { x1: "50", y1: "115", x2: "210", y2: "115", stroke: "#1d4ed8", "stroke-width": "3" }));
+      svg.appendChild(createSvgElement("line", { x1: "50", y1: "115", x2: "130", y2: "30", stroke: "#1d4ed8", "stroke-width": "3" }));
+      svg.appendChild(createSvgElement("path", { d: "M 90 115 A 40 40 0 0 0 77 86", fill: "none", stroke: "#dc2626", "stroke-width": "2.5" }));
+      var tO = createSvgElement("text", { x: "34", y: "122", fill: "#0f172a", "font-size": "14", "font-weight": "bold" });
+      tO.textContent = "O";
+      var tA = createSvgElement("text", { x: "214", y: "120", fill: "#0f172a", "font-size": "14", "font-weight": "bold" });
+      tA.textContent = "A";
+      var tB = createSvgElement("text", { x: "134", y: "28", fill: "#0f172a", "font-size": "14", "font-weight": "bold" });
+      tB.textContent = "B";
+      var tDeg = createSvgElement("text", { x: "95", y: "102", fill: "#dc2626", "font-size": "13", "font-weight": "bold" });
+      tDeg.textContent = customLabel || "60°";
+      svg.appendChild(tO); svg.appendChild(tA); svg.appendChild(tB); svg.appendChild(tDeg);
+    } else if (shapeType === "angle_right") {
+      svg.appendChild(createSvgElement("line", { x1: "70", y1: "115", x2: "200", y2: "115", stroke: "#1d4ed8", "stroke-width": "3" }));
+      svg.appendChild(createSvgElement("line", { x1: "70", y1: "115", x2: "70", y2: "25", stroke: "#1d4ed8", "stroke-width": "3" }));
+      svg.appendChild(createSvgElement("polyline", { points: "70,95 90,95 90,115", fill: "none", stroke: "#dc2626", "stroke-width": "2" }));
+      var tR = createSvgElement("text", { x: "98", y: "102", fill: "#dc2626", "font-size": "13", "font-weight": "bold" });
+      tR.textContent = customLabel || "90°";
+      svg.appendChild(tR);
+    } else if (shapeType === "angle_obtuse") {
+      svg.appendChild(createSvgElement("line", { x1: "120", y1: "115", x2: "230", y2: "115", stroke: "#1d4ed8", "stroke-width": "3" }));
+      svg.appendChild(createSvgElement("line", { x1: "120", y1: "115", x2: "45", y2: "45", stroke: "#1d4ed8", "stroke-width": "3" }));
+      svg.appendChild(createSvgElement("path", { d: "M 155 115 A 35 35 0 0 0 94 91", fill: "none", stroke: "#dc2626", "stroke-width": "2.5" }));
+      var tOb = createSvgElement("text", { x: "118", y: "74", fill: "#dc2626", "font-size": "13", "font-weight": "bold" });
+      tOb.textContent = customLabel || "120°";
+      svg.appendChild(tOb);
+    } else if (shapeType === "parallel_lines") {
+      svg.appendChild(createSvgElement("line", { x1: "30", y1: "48", x2: "230", y2: "48", stroke: "#0f766e", "stroke-width": "3" }));
+      svg.appendChild(createSvgElement("line", { x1: "30", y1: "98", x2: "230", y2: "98", stroke: "#1d4ed8", "stroke-width": "3" }));
+      var t1 = createSvgElement("text", { x: "35", y: "38", fill: "#0f766e", "font-size": "13", "font-weight": "bold" });
+      t1.textContent = "Đường thẳng a";
+      var t2 = createSvgElement("text", { x: "35", y: "118", fill: "#1d4ed8", "font-size": "13", "font-weight": "bold" });
+      t2.textContent = "Đường thẳng b (a // b)";
+      svg.appendChild(t1); svg.appendChild(t2);
+    } else if (shapeType === "parallelogram") {
+      svg.appendChild(createSvgElement("polygon", {
+        points: "70,30 220,30 190,115 40,115",
+        fill: "#dbeafe",
+        stroke: "#1d4ed8",
+        "stroke-width": "3"
+      }));
+      var labels = [
+        { x: "56", y: "26", txt: "A" },
+        { x: "224", y: "26", txt: "B" },
+        { x: "194", y: "128", txt: "C" },
+        { x: "25", y: "128", txt: "D" }
+      ];
+      labels.forEach(function(item) {
+        var el = createSvgElement("text", { x: item.x, y: item.y, fill: "#0f172a", "font-size": "13", "font-weight": "bold" });
+        el.textContent = item.txt;
+        svg.appendChild(el);
+      });
+      if (customLabel) {
+        var info = createSvgElement("text", { x: "92", y: "78", fill: "#1e3a8a", "font-size": "12", "font-weight": "bold" });
+        info.textContent = customLabel;
+        svg.appendChild(info);
+      }
+    } else if (shapeType === "rhombus") {
+      svg.appendChild(createSvgElement("polygon", {
+        points: "130,18 215,72 130,126 45,72",
+        fill: "#fef3c7",
+        stroke: "#b45309",
+        "stroke-width": "3"
+      }));
+      svg.appendChild(createSvgElement("line", { x1: "130", y1: "18", x2: "130", y2: "126", stroke: "#94a3b8", "stroke-width": "1.5", "stroke-dasharray": "4,4" }));
+      svg.appendChild(createSvgElement("line", { x1: "45", y1: "72", x2: "215", y2: "72", stroke: "#94a3b8", "stroke-width": "1.5", "stroke-dasharray": "4,4" }));
+      if (customLabel) {
+        var rLbl = createSvgElement("text", { x: "86", y: "66", fill: "#92400e", "font-size": "12", "font-weight": "bold" });
+        rLbl.textContent = customLabel;
+        svg.appendChild(rLbl);
+      }
+    } else {
+      // square_area or default grid
+      svg.appendChild(createSvgElement("rect", {
+        x: "80", y: "22", width: "100", height: "100",
+        fill: "#dcfce7", stroke: "#15803d", "stroke-width": "3"
+      }));
+      svg.appendChild(createSvgElement("line", { x1: "113", y1: "22", x2: "113", y2: "122", stroke: "#86efac", "stroke-width": "1.5" }));
+      svg.appendChild(createSvgElement("line", { x1: "147", y1: "22", x2: "147", y2: "122", stroke: "#86efac", "stroke-width": "1.5" }));
+      svg.appendChild(createSvgElement("line", { x1: "80", y1: "55", x2: "180", y2: "55", stroke: "#86efac", "stroke-width": "1.5" }));
+      svg.appendChild(createSvgElement("line", { x1: "80", y1: "89", x2: "180", y2: "89", stroke: "#86efac", "stroke-width": "1.5" }));
+      var sqLbl = createSvgElement("text", { x: "94", y: "138", fill: "#14532d", "font-size": "12", "font-weight": "bold" });
+      sqLbl.textContent = customLabel || "Hình vuông đơn vị diện tích";
+      svg.appendChild(sqLbl);
+    }
+
+    container.appendChild(svg);
+  }
+
+  // Alert Helper
+  function showAlert(elId, message, type) {
+    var el = document.getElementById(elId);
+    el.className = "alert show alert-" + type;
+    el.textContent = message;
+  }
+
+  function hideAlert(elId) {
+    var el = document.getElementById(elId);
+    el.className = "alert";
+    el.textContent = "";
+  }
+
+  // Tab Navigation
+  var tabBtns = document.querySelectorAll(".tab-btn");
+  var panels = document.querySelectorAll(".panel");
+
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      tabBtns.forEach(function(b) { b.setAttribute("aria-selected", "false"); });
+      panels.forEach(function(p) { p.classList.remove("active"); });
+      btn.setAttribute("aria-selected", "true");
+      var panelId = btn.getAttribute("aria-controls");
+      document.getElementById(panelId).classList.add("active");
+    });
+  });
+
+  // ==================== TAB 1: QUIZ ENGINE ====================
+  function buildQuizSet() {
+    hideAlert("quizAlert");
+    var topicVal = document.getElementById("quizTopicFilter").value;
+    var levelVal = document.getElementById("quizLevelFilter").value;
+
+    var pool = questionBank.concat(EXTRA_SAMPLE_QUESTIONS);
+    // Deduplicate by id
+    var seen = {};
+    var uniquePool = [];
+    pool.forEach(function(item) {
+      if (!seen[item.id]) {
+        seen[item.id] = true;
+        uniquePool.push(item);
+      }
+    });
+
+    var filtered = uniquePool.filter(function(q) {
+      var matchTopic = (topicVal === "ALL" || q.topic === topicVal);
+      var matchLevel = (levelVal === "ALL" || q.level === levelVal);
+      return matchTopic && matchLevel;
+    });
+
+    if (filtered.length === 0) {
+      showAlert("quizAlert", "Không có câu hỏi nào khớp với bộ lọc đã chọn. Hãy chọn 'Tất cả' hoặc thêm câu hỏi mới.", "warning");
+      document.getElementById("quizArea").style.display = "none";
+      return;
+    }
+
+    // Shuffle copy
+    var shuffled = filtered.slice();
+    for (var i = shuffled.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = shuffled[i];
+      shuffled[i] = shuffled[j];
+      shuffled[j] = tmp;
+    }
+
+    activeQuizList = shuffled;
+    currentQIndex = 0;
+    userAnswers = {};
+    checkedState = {};
+    score = 0;
+    document.getElementById("quizArea").style.display = "block";
+    renderCurrentQuestion();
+  }
+
+  function renderCurrentQuestion() {
+    var total = activeQuizList.length;
+    if (total === 0) return;
+
+    var q = activeQuizList[currentQIndex];
+    document.getElementById("quizCounter").textContent = "Câu " + (currentQIndex + 1) + " / " + total;
+    document.getElementById("quizScore").textContent = "Điểm số: " + score + " / " + total;
+
+    document.getElementById("qTopicBadge").textContent = q.topic;
+    document.getElementById("qLevelBadge").textContent = q.level;
+    document.getElementById("qCodeBadge").textContent = q.id;
+    document.getElementById("qText").textContent = q.question;
+
+    renderGeometrySvg(document.getElementById("qSvgStage"), q.shapeType);
+
+    var optionsContainer = document.getElementById("qOptions");
+    while (optionsContainer.firstChild) {
+      optionsContainer.removeChild(optionsContainer.firstChild);
+    }
+
+    var prefixes = ["A", "B", "C", "D"];
+    var isChecked = Boolean(checkedState[currentQIndex]);
+    var chosenIdx = userAnswers[currentQIndex];
+
+    q.options.forEach(function(optText, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", chosenIdx === idx ? "true" : "false");
+
+      if (chosenIdx === idx) {
+        btn.classList.add("selected");
+      }
+      if (isChecked) {
+        btn.disabled = true;
+        if (idx === q.correctIndex) {
+          btn.classList.add("correct");
+        } else if (chosenIdx === idx && idx !== q.correctIndex) {
+          btn.classList.add("wrong");
+        }
+      }
+
+      var prefixSpan = document.createElement("span");
+      prefixSpan.className = "option-prefix";
+      prefixSpan.textContent = prefixes[idx] || String(idx + 1);
+
+      var textSpan = document.createElement("span");
+      textSpan.textContent = optText;
+
+      btn.appendChild(prefixSpan);
+      btn.appendChild(textSpan);
+
+      btn.addEventListener("click", function() {
+        if (checkedState[currentQIndex]) return;
+        userAnswers[currentQIndex] = idx;
+        hideAlert("quizAlert");
+        renderCurrentQuestion();
+      });
+
+      optionsContainer.appendChild(btn);
+    });
+
+    var expBox = document.getElementById("qExplanation");
+    if (isChecked) {
+      expBox.classList.add("show");
+      expBox.textContent = (chosenIdx === q.correctIndex ? "Chính xác! " : "Chưa chính xác. ") + (q.explanation || "");
+    } else {
+      expBox.classList.remove("show");
+      expBox.textContent = "";
+    }
+
+    document.getElementById("btnPrevQ").disabled = (currentQIndex === 0);
+    document.getElementById("btnNextQ").disabled = (currentQIndex >= total - 1);
+  }
+
+  document.getElementById("btnStartQuiz").addEventListener("click", buildQuizSet);
+
+  document.getElementById("btnResetQuizAll").addEventListener("click", function() {
+    document.getElementById("quizTopicFilter").value = "ALL";
+    document.getElementById("quizLevelFilter").value = "ALL";
+    buildQuizSet();
+    showAlert("quizAlert", "Đã làm lại bài luyện tập từ đầu.", "success");
+  });
+
+  document.getElementById("btnCheckAnswer").addEventListener("click", function() {
+    if (activeQuizList.length === 0) return;
+    var chosen = userAnswers[currentQIndex];
+    if (chosen === undefined) {
+      showAlert("quizAlert", "Em hãy chọn một đáp án (A, B, C hoặc D) trước khi kiểm tra nhé!", "error");
+      return;
+    }
+    if (!checkedState[currentQIndex]) {
+      checkedState[currentQIndex] = true;
+      if (chosen === activeQuizList[currentQIndex].correctIndex) {
+        score += 1;
+      }
+    }
+    hideAlert("quizAlert");
+    renderCurrentQuestion();
+  });
+
+  document.getElementById("btnPrevQ").addEventListener("click", function() {
+    if (currentQIndex > 0) {
+      currentQIndex -= 1;
+      hideAlert("quizAlert");
+      renderCurrentQuestion();
+    }
+  });
+
+  document.getElementById("btnNextQ").addEventListener("click", function() {
+    if (currentQIndex < activeQuizList.length - 1) {
+      currentQIndex += 1;
+      hideAlert("quizAlert");
+      renderCurrentQuestion();
+    }
+  });
+
+  // ==================== TAB 2: CATALOG / QUESTION BANK ====================
+  function renderBankTable(filterQuery) {
+    var tbody = document.getElementById("bankTableBody");
+    while (tbody.firstChild) {
+      tbody.removeChild(tbody.firstChild);
+    }
+
+    var keyword = (filterQuery || "").trim().toLowerCase();
+    var rows = questionBank.filter(function(item) {
+      if (!keyword) return true;
+      return item.title.toLowerCase().indexOf(keyword) !== -1;
+    });
+
+    var countLabel = document.getElementById("recordCountLabel");
+    countLabel.textContent = "Hiển thị: " + rows.length + " / Tổng số: " + questionBank.length + " mục";
+
+    if (rows.length === 0) {
+      var emptyTr = document.createElement("tr");
+      var emptyTd = document.createElement("td");
+      emptyTd.colSpan = 6;
+      emptyTd.style.textAlign = "center";
+      emptyTd.style.color = "#64748b";
+      emptyTd.textContent = "Không tìm thấy bài tập phù hợp.";
+      emptyTr.appendChild(emptyTd);
+      tbody.appendChild(emptyTr);
+      return;
+    }
+
+    var letters = ["A", "B", "C", "D"];
+    rows.forEach(function(item, idx) {
+      var tr = document.createElement("tr");
+
+      var tdIdx = document.createElement("td");
+      tdIdx.textContent = String(idx + 1);
+
+      var tdTitle = document.createElement("td");
+      var strongTitle = document.createElement("strong");
+      strongTitle.textContent = item.title;
+      var subQ = document.createElement("div");
+      subQ.style.fontSize = "0.84rem";
+      subQ.style.color = "#475569";
+      subQ.textContent = item.question;
+      tdTitle.appendChild(strongTitle);
+      tdTitle.appendChild(subQ);
+
+      var tdTopic = document.createElement("td");
+      tdTopic.textContent = item.topic;
+
+      var tdLevel = document.createElement("td");
+      tdLevel.textContent = item.level;
+
+      var tdAns = document.createElement("td");
+      var ansLabel = letters[item.correctIndex] + ". " + (item.options[item.correctIndex] || "");
+      tdAns.textContent = ansLabel;
+
+      var tdAction = document.createElement("td");
+      var delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn btn-danger btn-sm";
+      delBtn.textContent = "Xóa";
+      delBtn.setAttribute("aria-label", "Xóa bài tập " + item.title);
+      delBtn.addEventListener("click", function() {
+        deleteQuestionById(item.id);
+      });
+      tdAction.appendChild(delBtn);
+
+      tr.appendChild(tdIdx);
+      tr.appendChild(tdTitle);
+      tr.appendChild(tdTopic);
+      tr.appendChild(tdLevel);
+      tr.appendChild(tdAns);
+      tr.appendChild(tdAction);
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  function deleteQuestionById(id) {
+    questionBank = questionBank.filter(function(q) { return q.id !== id; });
+    saveBankToStorage();
+    var currentSearch = document.getElementById("searchInput").value;
+    renderBankTable(currentSearch);
+    showAlert("bankAlert", "Đã xóa 1 mục khỏi danh sách. Tổng số còn lại: " + questionBank.length + " mục.", "success");
+  }
+
+  document.getElementById("btnSearch").addEventListener("click", function() {
+    var q = document.getElementById("searchInput").value;
+    hideAlert("bankAlert");
+    renderBankTable(q);
+  });
+
+  document.getElementById("searchInput").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      renderBankTable(document.getElementById("searchInput").value);
+    }
+  });
+
+  document.getElementById("btnClearSearch").addEventListener("click", function() {
+    document.getElementById("searchInput").value = "";
+    hideAlert("bankAlert");
+    renderBankTable("");
+  });
+
+  document.getElementById("addQuestionForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    var title = document.getElementById("newTitle").value.trim();
+    var topic = document.getElementById("newTopic").value;
+    var level = document.getElementById("newLevel").value;
+    var qText = document.getElementById("newQuestionText").value.trim();
+    var optA = document.getElementById("optA").value.trim();
+    var optB = document.getElementById("optB").value.trim();
+    var optC = document.getElementById("optC").value.trim();
+    var optD = document.getElementById("optD").value.trim();
+    var correctIdx = parseInt(document.getElementById("newCorrectIdx").value, 10);
+    var shapeType = document.getElementById("newShapeType").value;
+    var explanation = document.getElementById("newExplanation").value.trim();
+
+    if (!title || !qText || !optA || !optB || !optC || !optD) {
+      showAlert("bankAlert", "Lỗi nhập liệu: Vui lòng điền đầy đủ Tên bài tập, Nội dung câu hỏi và cả 4 đáp án A, B, C, D.", "error");
+      return;
+    }
+
+    var newId = "HH4-" + String(Date.now()).slice(-4);
+    var newItem = {
+      id: newId,
+      title: title,
+      topic: topic,
+      level: level,
+      question: qText,
+      options: [optA, optB, optC, optD],
+      correctIndex: isNaN(correctIdx) ? 0 : correctIdx,
+      shapeType: shapeType,
+      explanation: explanation || "Đáp án đúng là lựa chọn " + ["A", "B", "C", "D"][correctIdx] + "."
+    };
+
+    questionBank.push(newItem);
+    saveBankToStorage();
+    document.getElementById("addQuestionForm").reset();
+    document.getElementById("searchInput").value = "";
+    renderBankTable("");
+    showAlert("bankAlert", "Đã thêm thành công bài tập mới. Tổng số hiện tại: " + questionBank.length + " mục.", "success");
+  });
+
+  document.getElementById("btnLoadSampleData").addEventListener("click", function() {
+    questionBank = cloneList(DEFAULT_QUESTIONS);
+    saveBankToStorage();
+    document.getElementById("searchInput").value = "";
+    renderBankTable("");
+    showAlert("bankAlert", "Đã nạp lại 5 bài tập dữ liệu mẫu chuẩn SGK Toán 4 Kết nối tri thức.", "success");
+  });
+
+  document.getElementById("btnResetBank").addEventListener("click", function() {
+    document.getElementById("addQuestionForm").reset();
+    document.getElementById("searchInput").value = "";
+    hideAlert("bankAlert");
+    renderBankTable("");
+  });
+
+  document.getElementById("btnClearStorage").addEventListener("click", function() {
+    if (storageAvailable) {
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+    }
+    questionBank = cloneList(DEFAULT_QUESTIONS);
+    document.getElementById("searchInput").value = "";
+    renderBankTable("");
+    showAlert("bankAlert", "Đã xóa dữ liệu lưu trữ riêng của ứng dụng và khôi phục trạng thái ban đầu.", "success");
+  });
+
+  // ==================== TAB 3: GEOMETRY CALCULATOR ====================
+  var calcShapeEl = document.getElementById("calcShape");
+  var calcVal1El = document.getElementById("calcVal1");
+  var calcVal2El = document.getElementById("calcVal2");
+  var calcResultBox = document.getElementById("calcResultBox");
+
+  function updateCalcFields() {
+    var mode = calcShapeEl.value;
+    hideAlert("calcAlert");
+    calcResultBox.style.display = "none";
+    calcVal1El.value = "";
+    calcVal2El.value = "";
+
+    var g1 = document.getElementById("calcInput1Group");
+    var g2 = document.getElementById("calcInput2Group");
+    var gUnit = document.getElementById("calcUnitGroup");
+    var l1 = document.getElementById("calcLabel1");
+    var l2 = document.getElementById("calcLabel2");
+
+    g1.style.display = "flex";
+    g2.style.display = "none";
+    gUnit.style.display = "none";
+
+    if (mode === "angle") {
+      l1.textContent = "Số đo góc (độ °, từ 1 đến 180)";
+    } else if (mode === "parallelogram") {
+      l1.textContent = "Độ dài cạnh đáy a (cm)";
+      l2.textContent = "Độ dài cạnh bên b (cm)";
+      g2.style.display = "flex";
+    } else if (mode === "rhombus") {
+      l1.textContent = "Độ dài cạnh hình thoi a (cm)";
+    } else if (mode === "area_unit") {
+      l1.textContent = "Giá trị diện tích cần đổi";
+      gUnit.style.display = "flex";
+    }
+  }
+
+  calcShapeEl.addEventListener("change", updateCalcFields);
+
+  function clearCalcOutputOnError(msg) {
+    // Strictly do NOT keep stale/wrong calculation results
+    calcResultBox.style.display = "none";
+    var outEl = document.getElementById("calcTextOutput");
+    while (outEl.firstChild) {
+      outEl.removeChild(outEl.firstChild);
+    }
+    showAlert("calcAlert", msg, "error");
+  }
+
+  document.getElementById("btnRunCalc").addEventListener("click", function() {
+    var mode = calcShapeEl.value;
+    var raw1 = calcVal1El.value.trim();
+    var v1 = parseFloat(raw1);
+
+    if (raw1 === "" || isNaN(v1) || !isFinite(v1) || v1 <= 0) {
+      clearCalcOutputOnError("Đầu vào không hợp lệ: Vui lòng nhập một số dương lớn hơn 0.");
+      return;
+    }
+
+    var outEl = document.getElementById("calcTextOutput");
+    while (outEl.firstChild) {
+      outEl.removeChild(outEl.firstChild);
+    }
+    var svgStage = document.getElementById("calcSvgStage");
+
+    if (mode === "angle") {
+      if (v1 > 180) {
+        clearCalcOutputOnError("Đầu vào sai: Trong chương trình Toán lớp 4, số đo góc xét từ 1° đến 180°.");
+        return;
+      }
+      var angleName = "";
+      var shapeKey = "angle_acute";
+      var desc = "";
+      if (v1 < 90) {
+        angleName = "Góc nhọn";
+        shapeKey = "angle_acute";
+        desc = "Vì " + v1 + "° < 90° nên đây là góc nhọn (bé hơn góc vuông).";
+      } else if (v1 === 90) {
+        angleName = "Góc vuông";
+        shapeKey = "angle_right";
+        desc = "Góc có số đo đúng bằng 90° là góc vuông.";
+      } else if (v1 < 180) {
+        angleName = "Góc tù";
+        shapeKey = "angle_obtuse";
+        desc = "Vì 90° < " + v1 + "° < 180° nên đây là góc tù (lớn hơn góc vuông, bé hơn góc bẹt).";
+      } else {
+        angleName = "Góc bẹt";
+        shapeKey = "parallel_lines";
+        desc = "Góc có số đo bằng 180° là góc bẹt (bằng hai góc vuông).";
+      }
+      renderGeometrySvg(svgStage, shapeKey, v1 + "°");
+      var p1 = document.createElement("p");
+      p1.textContent = "Kết quả phân loại: " + angleName + " (" + v1 + "°)";
+      p1.style.fontWeight = "700";
+      var p2 = document.createElement("p");
+      p2.textContent = desc;
+      outEl.appendChild(p1);
+      outEl.appendChild(p2);
+    } else if (mode === "parallelogram") {
+      var raw2 = calcVal2El.value.trim();
+      var v2 = parseFloat(raw2);
+      if (raw2 === "" || isNaN(v2) || !isFinite(v2) || v2 <= 0) {
+        clearCalcOutputOnError("Đầu vào sai: Cạnh bên b của hình bình hành phải là số dương lớn hơn 0.");
+        return;
+      }
+      var perimP = (v1 + v2) * 2;
+      renderGeometrySvg(svgStage, "parallelogram", "a=" + v1 + "cm, b=" + v2 + "cm");
+      var pp1 = document.createElement("p");
+      pp1.textContent = "Công thức: Chu vi hình bình hành = (a + b) × 2";
+      var pp2 = document.createElement("p");
+      pp2.textContent = "Phép tính: (" + v1 + " + " + v2 + ") × 2 = " + perimP + " (cm)";
+      pp2.style.fontWeight = "700";
+      outEl.appendChild(pp1);
+      outEl.appendChild(pp2);
+    } else if (mode === "rhombus") {
+      var perimR = v1 * 4;
+      renderGeometrySvg(svgStage, "rhombus", "Cạnh a = " + v1 + " cm");
+      var pr1 = document.createElement("p");
+      pr1.textContent = "Công thức: Chu vi hình thoi = a × 4 (4 cạnh bằng nhau)";
+      var pr2 = document.createElement("p");
+      pr2.textContent = "Phép tính: " + v1 + " × 4 = " + perimR + " (cm)";
+      pr2.style.fontWeight = "700";
+      outEl.appendChild(pr1);
+      outEl.appendChild(pr2);
+    } else if (mode === "area_unit") {
+      var unitType = document.getElementById("calcUnitType").value;
+      var factor = 100;
+      var fromU = "m²";
+      var toU = "dm²";
+      if (unitType === "m2_to_dm2") { factor = 100; fromU = "m²"; toU = "dm²"; }
+      else if (unitType === "dm2_to_cm2") { factor = 100; fromU = "dm²"; toU = "cm²"; }
+      else if (unitType === "cm2_to_mm2") { factor = 100; fromU = "cm²"; toU = "mm²"; }
+      else if (unitType === "m2_to_cm2") { factor = 10000; fromU = "m²"; toU = "cm²"; }
+
+      var converted = v1 * factor;
+      renderGeometrySvg(svgStage, "square_area", v1 + " " + fromU + " = " + converted + " " + toU);
+      var pu1 = document.createElement("p");
+      pu1.textContent = "Quy tắc: 1 " + fromU + " = " + factor + " " + toU;
+      var pu2 = document.createElement("p");
+      pu2.textContent = "Kết quả đổi: " + v1 + " " + fromU + " = " + converted + " " + toU;
+      pu2.style.fontWeight = "700";
+      outEl.appendChild(pu1);
+      outEl.appendChild(pu2);
+    }
+
+    hideAlert("calcAlert");
+    calcResultBox.style.display = "block";
+  });
+
+  document.getElementById("btnCalcSample").addEventListener("click", function() {
+    var mode = calcShapeEl.value;
+    hideAlert("calcAlert");
+    if (mode === "angle") {
+      calcVal1El.value = "120";
+    } else if (mode === "parallelogram") {
+      calcVal1El.value = "8";
+      calcVal2El.value = "5";
+    } else if (mode === "rhombus") {
+      calcVal1El.value = "12";
+    } else if (mode === "area_unit") {
+      calcVal1El.value = "4";
+    }
+    document.getElementById("btnRunCalc").click();
+  });
+
+  document.getElementById("btnCalcReset").addEventListener("click", function() {
+    calcVal1El.value = "";
+    calcVal2El.value = "";
+    hideAlert("calcAlert");
+    calcResultBox.style.display = "none";
+  });
+
+  // Initialization
+  checkStorage();
+  loadBankFromStorage();
+  renderBankTable("");
+  buildQuizSet();
+  updateCalcFields();
+})();
+</script>
+</body>
+</html>
